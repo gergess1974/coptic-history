@@ -1,5 +1,7 @@
 /* خدمة العمل دون إنترنت لتطبيق تاريخ الكنيسة القبطية */
-const CACHE = 'coptic-history-v1';
+/* مخزن هذا التطبيق وحده: البادئة coptic-history- تمنع مسح مخازن التطبيقات الأخرى على نفس النطاق */
+const CACHE_PREFIX = 'coptic-history-';
+const CACHE = CACHE_PREFIX + 'v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -11,7 +13,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
